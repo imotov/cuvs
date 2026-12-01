@@ -4,6 +4,9 @@
 
 set -euo pipefail
 
+# Non-release builds carry a -SNAPSHOT version; build and test jobs must agree on it.
+java/ci/use_snapshot_version.sh
+
 EXTRA_BUILD_ARGS=("--build-java-examples")
 CUVS_JAVA_ARTIFACT="cuvs-java-cuda${RAPIDS_CUDA_VERSION}"
 

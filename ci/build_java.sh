@@ -4,6 +4,9 @@
 
 set -euo pipefail
 
+# Non-release builds carry a -SNAPSHOT version; build and test jobs must agree on it.
+java/ci/use_snapshot_version.sh
+
 source rapids-configure-sccache
 
 export SCCACHE_S3_KEY_PREFIX="cuvs-java/${RAPIDS_CONDA_ARCH}/cuda${RAPIDS_CUDA_VERSION%%.*}/maven/objects-cache"

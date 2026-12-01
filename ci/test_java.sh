@@ -4,6 +4,9 @@
 
 set -euo pipefail
 
+# Non-release builds carry a -SNAPSHOT version; build and test jobs must agree on it.
+java/ci/use_snapshot_version.sh
+
 # Runs cuvs-java's own IT test suite against the classes from a prior amd64 build job,
 # without recompiling (or running jextract) on this host. cuvs-java is always built on
 # amd64; this verifies that the resulting jextract-generated Panama bindings also work

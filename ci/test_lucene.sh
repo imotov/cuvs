@@ -4,6 +4,9 @@
 
 set -euo pipefail
 
+# Non-release builds carry a -SNAPSHOT version; build and test jobs must agree on it.
+java/ci/use_snapshot_version.sh
+
 # Runs cuvs-lucene's test suite against the classes from a prior amd64 build job, without
 # recompiling on this host. cuvs-lucene is always built on amd64, against the amd64-built
 # cuvs-java jar; this verifies that pairing also works correctly on this host's
